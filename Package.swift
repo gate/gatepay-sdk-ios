@@ -14,8 +14,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "GateOpenPaySDK",
-            url: "https://github.com/gate/gatepay-sdk-ios/releases/download/2.0.0/GateOpenPaySDK-2.0.0.xcframework.zip",
-            checksum: "53806338bcd6a2f0de71a45bfc49fc7a3efeb9c84d868cf2b9d250216a59bad8"
+            url: "https://github.com/gate/gatepay-sdk-ios/releases/download/3.0.0/GateOpenPaySDK-3.0.0.xcframework.zip",
+            checksum: "4dd73e14cff962f6e150b95da607891a186d762ae236be80d00195a43ee237f9"
         )
     ]
 )

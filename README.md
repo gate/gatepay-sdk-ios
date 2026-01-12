@@ -32,7 +32,7 @@ platform :ios, '13.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'GateOpenPaySDK', :git => 'https://github.com/gate/gatepay-sdk-ios', :tag => '2.0.0'
+  pod 'GateOpenPaySDK', :git => 'https://github.com/gate/gatepay-sdk-ios', :tag => '3.0.1'
 end
 ```
 
@@ -65,7 +65,7 @@ Or add the dependency directly in `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/gate/gatepay-sdk-ios", from: "2.0.0")
+    .package(url: "https://github.com/gate/gatepay-sdk-ios", from: "3.0.1")
 ]
 ```
 
@@ -706,6 +706,91 @@ A: Check the following:
 ### Q3: What payment methods are supported?
 A: The SDK supports multiple payment methods, including wallet connection and QR code payments. Supported methods depend on your merchant configuration.
 
+## More Version Options
+
+GateOpenPaySDK provides three versions to meet different integration requirements:
+
+| Version | Pod Name | Features |
+|---------|----------|----------|
+| Full (Current Version · Recommended) | GateOpenPaySDK | Full-featured checkout supporting QR code transfers and wallet payments (including WalletConnect, Phantom, and Bitget Wallet) |
+| Sample | GateOpenPaySampleSDK | Lightweight checkout with smaller package size; supports QR code transfers only, wallet payments are not supported |
+| Lite | GateOpenPayLiteSDK | Supports redirecting users to the Gate App for payment only |
+
+### Lite Version Integration
+
+The Lite version provides Gate App payment only and must be integrated using a manually downloaded XCFramework.
+
+**How to Use**
+
+1. Initiate Payment (Redirect to Gate App)
+
+```swift
+import GateOpenPayLiteSDK
+
+GatePaySDK.shared.openGateAppPay(
+    isDebug: false, 
+    clientId: "YOUR_CLIENT_ID",
+    payModel: params
+)
+```
+
+2. Handle the Returned Scheme URL Manually
+
+```swift
+func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+    for context in URLContexts {
+        let url = context.url
+        if url.scheme?.hasPrefix("gatepay") == true {
+            // Handle payment callback
+        }
+    }
+}
+```
+
+### Sample Version Integration
+
+The Sample version provides a complete payment UI and supports QR code payments, but does not include WalletConnect, Bitget Wallet, or Phantom wallet integrations. It is suitable for most standard payment scenarios.
+
+The Sample version must be integrated using a manually downloaded XCFramework.
+
+**How to Use**
+
+The integration flow for the Sample version is largely the same as the Full version. Please refer to the Basic Payment Flow section above.
+
+```swift
+import GateOpenPaySampleSDK
+
+GatePaySDK.shared.regist(
+    isDebug: false,
+    clientId: "YOUR_CLIENT_ID"
+)
+
+GatePaySDK.shared.setCurrentMode(
+    isDarkMode: true,
+    language: .zhHans
+)
+
+let params = GatePaySDKParams(
+    apiKey: "YOUR_CLIENT_ID",
+    prepayId: "PREPAY_ORDER_ID",
+    timestamp: "TIMESTAMP",
+    nonce: "NONCE",
+    signature: "SIGNATURE",
+    orderDetailUrl: "ORDER_DETAIL_URL",
+    orderUrlEnd: "PAYMENT_COMPLETE_REDIRECT_URL",
+    returnUri: "gatepay[Escaped_ClientID]://callback",
+    contactUrl: "CUSTOMER_SUPPORT_URL"
+)
+
+GatePaySDK.shared.pushGateOpenPay(navigationController, payModel: params) { result in
+    if result.isSuccess {
+        print("Payment Successful: \(result.message)")
+    } else {
+        print("Payment Failed: \(result.message)")
+    }
+}
+```
+
 ## Technical Support
 
 If you have any questions, please contact:
@@ -713,7 +798,7 @@ If you have any questions, please contact:
 
 ## Changelog
 
-### v3.0.0
+### v3.0.1
 - Introduced a fully redesigned checkout UI
 - Added multi-currency, multi-network instant conversion for payments
 - Added Phantom wallet integration

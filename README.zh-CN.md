@@ -29,7 +29,7 @@ platform :ios, '13.0'
 use_frameworks!
 
 target 'YourApp' do
-  pod 'GateOpenPaySDK', :git => 'https://github.com/gate/gatepay-sdk-ios', :tag => '2.0.0'
+  pod 'GateOpenPaySDK', :git => 'https://github.com/gate/gatepay-sdk-ios', :tag => '3.0.1'
 end
 ```
 
@@ -61,7 +61,7 @@ pod install
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/gate/gatepay-sdk-ios", from: "2.0.0")
+    .package(url: "https://github.com/gate/gatepay-sdk-ios", from: "3.0.1")
 ]
 ```
 
@@ -707,11 +707,11 @@ A: SDK 支持钱包连接支付、扫码支付等多种方式，具体支持的�
 
 ## 更新日志
 
-### v3.0.0
+### v3.0.1
 - 收银台 UI 全新改版
 - 新增多币种、多网络闪兑支付
 - 新增 Phantom 钱包支持
--  新增 Bitget Solana (SOL)、Tron (TRX) 链支持
+- 新增 Bitget Solana (SOL)、Tron (TRX) 链支持
 
 ### v2.0.0
 - 支持钱包连接
